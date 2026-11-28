@@ -33,16 +33,16 @@ export default function HomeGrid({ lang, items, cats, labels }) {
         </div>
       </div>
       {visible.length === 0 && <p className="font-mono text-sm">{labels.noResults}</p>}
-      <div className="grid items-stretch gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-2 items-stretch gap-3 sm:gap-4 lg:grid-cols-4">
         {visible.map((x) => (
           <Link
             key={x.slug}
             href={`/${lang}/${x.slug}`}
-            className="flex flex-col items-start rounded-none border-2 border-zinc-900 bg-white p-5 transition-colors hover:border-orange-600"
+            className="flex min-w-0 flex-col items-start rounded-none border-2 border-zinc-900 bg-white p-3 transition-colors hover:border-orange-600 sm:p-5"
           >
-            <span className="mb-3 inline-block rounded-none border border-zinc-900 px-2 py-0.5 font-mono text-xs">{x.catLabel}</span>
-            <h2 className="mb-2 font-mono text-base font-bold">{x.name}</h2>
-            <p className="text-sm text-zinc-600">{x.desc}</p>
+            <span className="mb-2 inline-block rounded-none border border-zinc-900 px-2 py-0.5 font-mono text-[10px] sm:mb-3 sm:text-xs">{x.catLabel}</span>
+            <h2 className="mb-2 break-words font-mono text-sm font-bold sm:text-base">{x.name}</h2>
+            <p className="text-xs text-zinc-600 sm:text-sm">{x.desc}</p>
           </Link>
         ))}
       </div>
